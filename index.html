@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clínica Dental Santa Isabel | Odontología especializada, preventiva y estética</title>
+  <meta name="description" content="Prototipo de la Clínica Dental Santa Isabel: explora especialidades, solicita una evaluación y conversa con Giorgio, el asistente virtual.">
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/chatbot.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 3v4M17 5h4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9Z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Clínica Dental Santa Isabel, ir al inicio">
+        <img src="./assets/icons/favicon.svg" alt="" width="40" height="40">
+        <span class="brand-text"><strong>Santa Isabel</strong><small>Clínica dental</small></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Principal">
+        <a href="#especialidades">Especialidades</a>
+        <a href="#como-ayudamos">Cómo te ayudamos</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+        <div class="nav-actions">
+          <button class="btn btn-ghost" type="button" data-action="status">Consultar cita</button>
+          <button class="btn btn-primary" type="button" data-action="book">Agendar cita</button>
+        </div>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+        <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Odontología preventiva, estética y especializada</p>
+          <h1>Una sonrisa sana empieza con una buena evaluación</h1>
+          <p class="hero-lead">Te escuchamos, revisamos tu caso con calma y te explicamos cada paso antes de empezar. Atención profesional, sin dolor y en un ambiente seguro, para ti y tu familia.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" type="button" data-action="book">Agendar evaluación</button>
+            <a class="btn btn-outline btn-lg" href="#especialidades">Ver especialidades</a>
+          </div>
+          <ul class="hero-points">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Material esterilizado y protocolos de bioseguridad</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Lunes a sábado, con cupos para urgencias</li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-arch"><img src="./assets/images/portada.jpg" alt="Odontólogo conversando con una paciente sonriente en el consultorio" width="1400" height="1050" fetchpriority="high"></div>
+          <div class="hero-note">
+            <img src="./assets/images/giorgio.svg" alt="" width="44" height="44">
+            <p><strong>Giorgio</strong> te orienta las 24 h en esta demo. <button type="button" class="link-btn" data-action="chat">Hablar con Giorgio</button></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="especialidades" aria-labelledby="t-esp">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="t-esp">Nuestras especialidades</h2>
+          <p>Elige una especialidad para ver sus servicios. No mostramos precios: cada tratamiento se define después de una evaluación odontológica.</p>
+        </div>
+        <div class="search-bar" role="search">
+          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+          <label class="sr-only" for="search-input">Buscar tratamientos</label>
+          <input id="search-input" type="search" placeholder="Busca un tratamiento: blanqueamiento, brackets, conducto…" autocomplete="off" maxlength="60">
+          <span class="search-count" id="search-count" aria-live="polite"></span>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <p><strong>No encontramos ese tratamiento.</strong> Prueba con otra palabra o pregúntale a Giorgio.</p>
+          <button class="btn btn-outline" type="button" id="clear-search">Borrar búsqueda</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="como-ayudamos" aria-labelledby="t-func">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="t-func">Qué puedes hacer aquí</h2>
+          <p>Todas las acciones son demostrativas y se ejecutan en tu navegador; no se guarda ni se envía ningún dato.</p>
+        </div>
+        <div class="feature-grid">
+          <button class="feature" type="button" data-action="book"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><strong>Pedir una cita</strong><span>Elige especialidad, día y horario.</span></button>
+          <button class="feature" type="button" data-action="status"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg><strong>Ver el estado de tu solicitud</strong><span>Con el código que recibes al pedir la cita.</span></button>
+          <button class="feature" type="button" data-action="symptoms"><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg><strong>Orientación según síntomas</strong><span>Descubre qué especialidad podría ayudarte.</span></button>
+          <button class="feature" type="button" data-action="campaigns"><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg><strong>Campañas preventivas</strong><span>Controles y beneficios del mes.</span></button>
+          <button class="feature" type="button" data-action="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><strong>Buscar tratamientos</strong><span>Encuentra un servicio por su nombre.</span></button>
+          <button class="feature" type="button" data-action="chat"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><strong>Conversar con Giorgio</strong><span>Resuelve dudas sobre horarios y preparación.</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="beneficios" aria-labelledby="t-ben">
+      <div class="container">
+        <div class="section-head"><h2 id="t-ben">Por qué elegir Santa Isabel</h2></div>
+        <div class="benefit-grid">
+          <article class="benefit"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><h3>Atención sin dolor ni prisa</h3><p>Explicamos cada paso y usamos anestesia cuando el tratamiento lo requiere.</p></article>
+          <article class="benefit"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><h3>Bioseguridad rigurosa</h3><p>Instrumental esterilizado y materiales de un solo uso en cada paciente.</p></article>
+          <article class="benefit"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><h3>Para toda la familia</h3><p>Desde la primera visita de un niño hasta la rehabilitación de un adulto mayor.</p></article>
+          <article class="benefit"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg><h3>Plan claro antes de empezar</h3><p>Diagnóstico, alternativas y plan de tratamiento por escrito, sin sorpresas.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="preguntas" aria-labelledby="t-faq">
+      <div class="container container-narrow">
+        <div class="section-head"><h2 id="t-faq">Preguntas frecuentes</h2></div>
+        <div class="accordion" id="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacto">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="footer-title">Clínica Dental Santa Isabel</h2>
+        <p>Atención odontológica preventiva, estética y especializada. Prototipo educativo con datos ficticios.</p>
+        <ul class="social" aria-label="Redes sociales">
+          <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul class="contact-list">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>(01) 555-0123 · WhatsApp +51 999 000 111</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>contacto@santaisabel.example</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Av. Ejemplo 123, Lima (ficticia)</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Lun–Vie 8:00–20:00 · Sáb 9:00–14:00</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Enlaces rápidos</h3>
+        <ul class="quick-links">
+          <li><a href="#especialidades">Especialidades</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+          <li><button type="button" class="link-btn" data-action="policy" data-value="privacidad">Política de privacidad</button></li>
+          <li><button type="button" class="link-btn" data-action="policy" data-value="cookies">Política de cookies</button></li>
+          <li><button type="button" class="link-btn" data-action="policy" data-value="terminos">Términos y condiciones</button></li>
+          <li><button type="button" class="link-btn" data-action="cookies">Configurar cookies</button></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-legal container">© <span id="year">2026</span> Clínica Dental Santa Isabel. Sitio de demostración: las citas y respuestas son simuladas.</p>
+  </footer>
+
+  <!-- Ventanas modales -->
+  <dialog class="dlg" id="dlg-category" aria-labelledby="dlg-category-title"></dialog>
+
+  <dialog class="dlg" id="dlg-book" aria-labelledby="dlg-book-title">
+    <div class="dlg-head"><h2 id="dlg-book-title">Agendar cita (demostración)</h2><button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-body">
+      <form id="book-form" novalidate>
+        <p class="notice">Demostración: no se registra ninguna cita real. Usa datos ficticios.</p>
+        <div class="field"><label for="f-name">Nombre y apellido</label><input id="f-name" name="name" type="text" autocomplete="off" maxlength="60" required><p class="error" id="e-name" aria-live="polite"></p></div>
+        <div class="row">
+          <div class="field"><label for="f-phone">Celular (9 dígitos)</label><input id="f-phone" name="phone" type="tel" inputmode="numeric" placeholder="9XXXXXXXX" autocomplete="off" maxlength="12" required><p class="error" id="e-phone" aria-live="polite"></p></div>
+          <div class="field"><label for="f-email">Correo electrónico</label><input id="f-email" name="email" type="email" autocomplete="off" maxlength="80" required><p class="error" id="e-email" aria-live="polite"></p></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f-cat">Especialidad</label><select id="f-cat" name="cat" required></select><p class="error" id="e-cat" aria-live="polite"></p></div>
+          <div class="field"><label for="f-service">Servicio (opcional)</label><select id="f-service" name="service"></select></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f-date">Fecha preferida</label><input id="f-date" name="date" type="date" required><p class="error" id="e-date" aria-live="polite"></p></div>
+          <div class="field"><label for="f-time">Horario</label><select id="f-time" name="time" required disabled><option value="">Elige primero una fecha</option></select><p class="error" id="e-time" aria-live="polite"></p></div>
+        </div>
+        <div class="field"><label for="f-reason">Motivo de la consulta (opcional)</label><textarea id="f-reason" name="reason" rows="2" maxlength="200"></textarea></div>
+        <div class="field check"><input id="f-consent" name="consent" type="checkbox" required><label for="f-consent">Entiendo que esta es una simulación y acepto la <button type="button" class="link-btn" data-action="policy" data-value="privacidad">política de privacidad</button>.</label><p class="error" id="e-consent" aria-live="polite"></p></div>
+        <button class="btn btn-primary btn-block" type="submit" id="book-submit">Solicitar cita</button>
+      </form>
+      <div id="book-result" hidden></div>
+    </div>
+  </dialog>
+
+  <dialog class="dlg" id="dlg-status" aria-labelledby="dlg-status-title">
+    <div class="dlg-head"><h2 id="dlg-status-title">Consultar estado de tu solicitud</h2><button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-body">
+      <form id="status-form" novalidate>
+        <div class="field"><label for="s-code">Código de solicitud</label><input id="s-code" type="text" placeholder="SI-10001" maxlength="8" autocomplete="off"><p class="hint">Para probar la demo usa <strong>SI-10001</strong>, o el código que recibas al agendar.</p><p class="error" id="e-code" aria-live="polite"></p></div>
+        <button class="btn btn-primary btn-block" type="submit">Consultar</button>
+      </form>
+      <div id="status-result" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <dialog class="dlg" id="dlg-symptoms" aria-labelledby="dlg-symptoms-title">
+    <div class="dlg-head"><h2 id="dlg-symptoms-title">Orientación según síntomas</h2><button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-body">
+      <div class="field"><label for="sym-select">¿Qué notas o qué buscas?</label><select id="sym-select"></select></div>
+      <div id="sym-result" aria-live="polite"></div>
+      <p class="notice">Es una orientación general y no un diagnóstico. Solo un odontólogo puede evaluar tu caso.</p>
+    </div>
+  </dialog>
+
+  <dialog class="dlg" id="dlg-campaigns" aria-labelledby="dlg-campaigns-title">
+    <div class="dlg-head"><h2 id="dlg-campaigns-title">Campañas preventivas</h2><button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-body" id="campaigns-body"></div>
+  </dialog>
+
+  <dialog class="dlg" id="dlg-policy" aria-labelledby="dlg-policy-title">
+    <div class="dlg-head"><h2 id="dlg-policy-title"></h2><button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-body" id="policy-body"></div>
+  </dialog>
+
+  <aside class="cookie" id="cookie-banner" role="region" aria-label="Aviso de cookies" hidden>
+    <p><strong>Tu privacidad</strong><br>Usamos almacenamiento local para recordar tus citas de demostración. No usamos cookies de publicidad ni de seguimiento. <button type="button" class="link-btn" data-action="policy" data-value="cookies">Política de cookies</button></p>
+    <div class="cookie-actions"><button class="btn btn-outline" id="cookie-reject" type="button">Solo necesarias</button><button class="btn btn-primary" id="cookie-accept" type="button">Aceptar</button></div>
+  </aside>
+
+  <div class="toasts" id="toasts" role="region" aria-label="Notificaciones" aria-live="polite"></div>
+
+  <!-- Asistente virtual -->
+  <div class="giorgio" id="giorgio">
+    <div class="giorgio-bubble" id="giorgio-bubble" hidden>
+      <p>¿Dudas sobre tu sonrisa? ¡Pregúntale a Giorgio!</p>
+      <button type="button" id="giorgio-bubble-close" aria-label="Cerrar mensaje"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <section class="chat" id="chat" role="dialog" aria-label="Chat con Giorgio, asistente virtual" hidden>
+      <header class="chat-head">
+        <img src="./assets/images/giorgio.svg" alt="" width="40" height="40">
+        <div class="chat-id"><strong>Giorgio</strong><span class="status"><i aria-hidden="true"></i>Disponible · versión demo</span></div>
+        <button class="icon-btn" type="button" id="chat-new" aria-label="Nueva conversación" title="Nueva conversación"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+        <button class="icon-btn" type="button" id="chat-min" aria-label="Minimizar chat" title="Minimizar"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      </header>
+      <div class="chat-consent" id="chat-consent">
+        <img src="./assets/images/giorgio.svg" alt="" width="84" height="84">
+        <h2>Antes de conversar</h2>
+        <p>Giorgio es un asistente de demostración. Tus mensajes se procesan solo en tu navegador y no se envían a ningún servidor. No escribas datos personales ni de salud reales.</p>
+        <p>Al continuar aceptas nuestra <button type="button" class="link-btn" data-action="policy" data-value="privacidad">política de privacidad</button>.</p>
+        <div class="consent-actions"><button class="btn btn-primary btn-block" type="button" id="consent-yes">Acepto y continuar</button><button class="btn btn-outline btn-block" type="button" id="consent-no">No acepto</button></div>
+      </div>
+      <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
+      <form class="chat-form" id="chat-form" autocomplete="off">
+        <label class="sr-only" for="chat-input">Escribe tu mensaje</label>
+        <input id="chat-input" type="text" placeholder="Escribe tu consulta…" maxlength="500">
+        <button class="send" type="submit" id="chat-send" aria-label="Enviar mensaje"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
+      </form>
+      <p class="chat-foot">Asistente de demostración con respuestas predefinidas. No es un sistema de IA ni reemplaza una consulta.</p>
+    </section>
+    <button class="giorgio-fab" id="giorgio-fab" type="button" aria-expanded="false" aria-controls="chat" aria-label="Abrir chat con Giorgio">
+      <img src="./assets/images/giorgio.svg" alt="" width="60" height="60">
+    </button>
+  </div>
+
+  <script src="./js/assistant-service.js" defer></script>
+  <script src="./js/chatbot.js" defer></script>
+  <script src="./js/main.js" defer></script>
+</body>
+</html>
